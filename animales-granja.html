@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animales de Granja</title>
+  <style>
+    :root {
+      --bg: #f6f3ea;
+      --card: #ffffff;
+      --ink: #2f2a1f;
+      --muted: #6b6558;
+      --accent: #6b8e4e;
+      --accent-soft: #e9f1e2;
+      --line: #e6dfcf;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, #7a9a5a 0%, #6b8e4e 100%);
+      color: #fff;
+      padding: 56px 20px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: var(--bg);
+      border-radius: 100% 100% 0 0 / 100% 100% 0 0;
+    }
+    .eyebrow {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin: 0 0 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 52px);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    header p.lead {
+      max-width: 640px;
+      margin: 16px auto 0;
+      font-size: 18px;
+      opacity: 0.95;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    /* Main */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 auto 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(47, 42, 31, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(47, 42, 31, 0.12);
+    }
+
+    .card-photo {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: #ddd6c6;
+    }
+
+    .card-body {
+      padding: 22px 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .animal-name {
+      margin: 0;
+      font-size: 26px;
+      color: #3f5a2a;
+    }
+
+    .scientific {
+      font-size: 14px;
+      color: #8a8476;
+      font-style: italic;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      margin: 10px 0 14px;
+      padding: 4px 12px;
+      background: var(--accent-soft);
+      color: #4f6d37;
+      font-size: 12px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .description {
+      margin: 0 0 16px;
+      color: #4a463d;
+      font-size: 15px;
+    }
+
+    .features-title {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #6b6558;
+      font-weight: 700;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .features li {
+      padding-left: 22px;
+      position: relative;
+      font-size: 14px;
+      color: #4a463d;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+    .features li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      color: var(--accent);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .features li strong {
+      color: #3a362d;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 20px 40px;
+      color: #7a7468;
+      font-size: 14px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      border-top: 1px solid var(--line);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    footer .note {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #9a9488;
+    }
+
+    @media (max-width: 600px) {
+      .card-photo { height: 210px; }
+      header { padding: 44px 16px 56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Conoce el campo</p>
+    <h1>Animales de Granja</h1>
+    <p class="lead">Cinco animales esenciales que forman parte de la vida rural y aportan alimento, trabajo y compañía al ser humano.</p>
+  </header>
+
+  <main>
+    <p class="intro">
+      Las granjas son el hogar de especies muy diversas. Cada animal cumple un papel importante
+      y posee características únicas que lo hacen especial. A continuación te presentamos cinco
+      de los más conocidos.
+    </p>
+
+    <div class="grid">
+
+      <!-- Vaca -->
+      <article class="card">
+        <img class="card-photo" src="https://images.pexels.com/photos/422218/pexels-photo-422218.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vaca marrón en un prado verde">
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="animal-name">Vaca</h2>
+            <span class="scientific">Bos taurus</span>
+          </div>
+          <span class="tag">Mamífero rumiante</span>
+          <p class="description">La vaca es uno de los animales más valiosos de la granja, apreciada principalmente por la producción de leche y carne.</p>
+          <h3 class="features-title">Características</h3>
+          <ul class="features">
+            <li><strong>Alimentación:</strong> herbívora; se alimenta de pasto y forraje.</li>
+            <li><strong>Producción:</strong> proporciona leche, carne y cuero.</li>
+            <li><strong>Digestión:</strong> es rumiante y tiene cuatro compartimentos en el estómago.</li>
+            <li><strong>Peso:</strong> una adulta puede pesar entre 600 y 800 kg.</li>
+            <li><strong>Comportamiento:</strong> animal social que vive en rebaños.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Cerdo -->
+      <article class="card">
+        <img class="card-photo" src="https://images.pexels.com/photos/110820/pexels-photo-110820.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cerdo rosado en la granja">
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="animal-name">Cerdo</h2>
+            <span class="scientific">Sus scrofa domesticus</span>
+          </div>
+          <span class="tag">Mamífero omnívoro</span>
+          <p class="description">El cerdo es un animal inteligente y curioso, criado en granjas de todo el mundo por su carne y su capacidad de adaptación.</p>
+          <h3 class="features-title">Características</h3>
+          <ul class="features">
+            <li><strong>Alimentación:</strong> omnívoro; come vegetales, frutas y cereales.</li>
+            <li><strong>Inteligencia:</strong> considerado uno de los animales domésticos más inteligentes.</li>
+            <li><strong>Olfato:</strong> posee un hocico muy sensible, ideal para encontrar alimento.</li>
+            <li><strong>Piel:</strong> sensible al sol, por eso suele revolcarse en el lodo para refrescarse.</li>
+            <li><strong>Gestación:</strong> dura aproximadamente 114 días (unos 3 meses, 3 semanas y 3 días).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Gallina -->
+      <article class="card">
+        <img class="card-photo" src="https://images.pexels.com/photos/2255459/pexels-photo-2255459.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Gallina marrón en el corral">
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="animal-name">Gallina</h2>
+            <span class="scientific">Gallus gallus domesticus</span>
+          </div>
+          <span class="tag">Ave de corral</span>
+          <p class="description">La gallina es el ave doméstica más común del planeta y una fuente fundamental de huevos y carne para la alimentación humana.</p>
+          <h3 class="features-title">Características</h3>
+          <ul class="features">
+            <li><strong>Alimentación:</strong> omnívora; come granos, semillas, insectos y lombrices.</li>
+            <li><strong>Producción:</strong> una gallina puede poner alrededor de 250 a 300 huevos al año.</li>
+            <li><strong>Comunicación:</strong> utiliza distintos cacareos para avisar de peligro o llamar a sus polluelos.</li>
+            <li><strong>Vuelo:</strong> puede volar distancias cortas, aunque prefiere caminar.</li>
+            <li><strong>Vida social:</strong> vive en grupos con una jerarquía conocida como "orden de picoteo".</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Caballo -->
+      <article class="card">
+        <img class="card-photo" src="https://images.pexels.com/photos/635499/pexels-photo-635499.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Caballo marrón en el campo">
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="animal-name">Caballo</h2>
+            <span class="scientific">Equus ferus caballus</span>
+          </div>
+          <span class="tag">Mamífero herbívoro</span>
+          <p class="description">El caballo ha sido compañero del ser humano durante milenios, utilizado para el transporte, el trabajo agrícola y la compañía.</p>
+          <h3 class="features-title">Características</h3>
+          <ul class="features">
+            <li><strong>Alimentación:</strong> herbívoro; su dieta se basa en hierba, heno y cereales.</li>
+            <li><strong>Velocidad:</strong> puede galopar a velocidades de 40 a 48 km/h.</li>
+            <li><strong>Descanso:</strong> es capaz de dormir de pie gracias a un sistema de bloqueo en sus patas.</li>
+            <li><strong>Sentidos:</strong> tiene excelente oído y un campo de visión de casi 360°.</li>
+            <li><strong>Vínculo social:</strong> forma lazos fuertes con otros caballos y con las personas.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Oveja -->
+      <article class="card">
+        <img class="card-photo" src="https://images.pexels.com/photos/288621/pexels-photo-288621.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Oveja blanca en un pastizal">
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="animal-name">Oveja</h2>
+            <span class="scientific">Ovis aries</span>
+          </div>
+          <span class="tag">Mamífero rumiante</span>
+          <p class="description">La oveja es un animal dócil y gregario, criado desde la antigüedad por su lana, su leche y su carne.</p>
+          <h3 class="features-title">Características</h3>
+          <ul class="features">
+            <li><strong>Alimentación:</strong> herbívora rumiante; pastorea hierba y plantas bajas.</li>
+            <li><strong>Producción:</strong> su lana se usa para fabricar ropa y tejidos; también aporta leche y carne.</li>
+            <li><strong>Visión:</strong> sus ojos a los lados de la cabeza le dan un amplio campo de visión.</li>
+            <li><strong>Comportamiento:</strong> tiene un fuerte instinto gregario y prefiere mantenerse en grupo.</li>
+            <li><strong>Comunicación:</strong> se comunica mediante balidos, sobre todo entre la madre y sus crías.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Animales de Granja — Página educativa</p>
+    <p class="note">Fotos: Pexels (uso libre). Contenido con fines informativos.</p>
+  </footer>
+
+</body>
+</html>
