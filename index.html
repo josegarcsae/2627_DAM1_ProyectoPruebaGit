@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UEFA Champions League</title>
+  <style>
+    :root {
+      --blue-dark: #0a1a3a;
+      --blue: #0e2a5a;
+      --blue-light: #1a4a8a;
+      --gold: #d4af37;
+      --gold-light: #f0d77a;
+      --text: #f5f7fb;
+      --muted: #c7d3e6;
+      --card: rgba(255, 255, 255, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--blue-dark) 0%, #06122a 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: radial-gradient(ellipse at top, #1f4f96 0%, var(--blue-dark) 70%);
+      text-align: center;
+      padding: 60px 20px 50px;
+      border-bottom: 3px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stars {
+      font-size: 48px;
+      letter-spacing: 10px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.5);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    header h1 span {
+      color: var(--gold);
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .intro strong {
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 28px 24px;
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card ul li {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card ul li:last-child {
+      border-bottom: none;
+    }
+
+    .card ul li strong {
+      color: var(--text);
+    }
+
+    .palmares {
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 40px;
+    }
+
+    .palmares h2 {
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    th {
+      color: var(--gold-light);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td:first-child {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .titles {
+      color: var(--gold);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    th:last-child, td:last-child {
+      text-align: center;
+    }
+
+    .quote {
+      text-align: center;
+      padding: 30px 20px;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.1rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      margin-bottom: 30px;
+    }
+
+    .quote span {
+      display: block;
+      margin-top: 10px;
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: #8a9bb5;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    footer a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .stars {
+        font-size: 32px;
+        letter-spacing: 6px;
+      }
+      th, td {
+        padding: 10px 6px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="stars" aria-hidden="true">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+    <h1>UEFA <span>Champions League</span></h1>
+    <p>La competición de clubes más prestigiosa del fútbol europeo, donde las leyendas se escriben bajo las luces más brillantes.</p>
+  </header>
+
+  <main>
+    <p class="intro">
+      La <strong>UEFA Champions League</strong> reúne cada temporada a los mejores clubes de Europa en una lucha por la gloria continental.
+      Desde su creación en 1955, ha sido el escenario de las noches más memorables del fútbol mundial.
+    </p>
+
+    <section class="grid">
+      <article class="card">
+        <span class="icon" aria-hidden="true">&#127942;</span>
+        <h2>Historia</h2>
+        <p>
+          Nació en 1955 como la <strong>Copa de Europa</strong>, impulsada por el periodista francés Gabriel Hanot.
+          En 1992 adoptó su nombre y formato actual, convirtiéndose en un fenómeno global que trasciende el deporte.
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="icon" aria-hidden="true">&#9917;</span>
+        <h2>Formato</h2>
+        <ul>
+          <li><strong>Fase de liga:</strong> los equipos se enfrentan en una tabla única.</li>
+          <li><strong>Eliminatorias:</strong> cruces a doble partido desde la ronda previa a cuartos.</li>
+          <li><strong>Final:</strong> un partido único en sede neutral que decide al campeón.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="icon" aria-hidden="true">&#127775;</span>
+        <h2>Momentos icónicos</h2>
+        <ul>
+          <li><strong>La Remontada (2017):</strong> FC Barcelona 6-1 PSG.</li>
+          <li><strong>Estambul (2005):</strong> el Liverpool remonta un 3-0 al Milan.</li>
+          <li><strong>La Décima (2014):</strong> el Real Madrid conquista su 10ª copa.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="palmares">
+      <h2>Palmarés histórico (top 5)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Club</th>
+            <th>País</th>
+            <th>Títulos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Real Madrid</td>
+            <td>España</td>
+            <td class="titles">15</td>
+          </tr>
+          <tr>
+            <td>AC Milan</td>
+            <td>Italia</td>
+            <td class="titles">7</td>
+          </tr>
+          <tr>
+            <td>Bayern Múnich</td>
+            <td>Alemania</td>
+            <td class="titles">6</td>
+          </tr>
+          <tr>
+            <td>Liverpool FC</td>
+            <td>Inglaterra</td>
+            <td class="titles">6</td>
+          </tr>
+          <tr>
+            <td>FC Barcelona</td>
+            <td>España</td>
+            <td class="titles">5</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="quote">
+      "Las noches de Champions son diferentes."
+      <span>&mdash; El sentimiento de millones de aficionados</span>
+    </div>
+  </main>
+
+  <footer>
+    <p>Página informativa de ejemplo sobre la UEFA Champions League. No afiliada a la UEFA.</p>
+    <p>Más información en <a href="https://es.uefa.com/uefachampionsleague/" target="_blank" rel="noopener noreferrer">uefa.com</a>.</p>
+  </footer>
+</body>
+</html>
