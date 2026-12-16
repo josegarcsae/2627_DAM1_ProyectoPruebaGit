@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felinos salvajes · Guía de cinco especies</title>
+<meta name="description" content="Guía de campo de cinco felinos salvajes: gato montés europeo, lince ibérico, tigre, guepardo y leopardo de las nieves. Pesos, hábitats, dietas y estado de conservación.">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+  /* ---------- Tokens ---------- */
+  :root{
+    --sand:#f7f2e8;
+    --sand-2:#efe6d5;
+    --ink:#1b1a17;
+    --ink-soft:#575147;
+    --line:rgba(27,26,23,.14);
+    --card:#fffdf8;
+    --clay:#b9552e;
+    --moss:#4c6a4f;
+    --gold:#a87c22;
+    --radius:18px;
+    --max:1160px;
+    --shadow:0 1px 2px rgba(20,18,15,.05), 0 22px 45px -28px rgba(20,18,15,.5);
+    --paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='%23ffffff' fill-opacity='0.10'%3E%3Cellipse cx='36' cy='45' rx='12' ry='10'/%3E%3Cellipse cx='20' cy='27' rx='5.5' ry='7.5'/%3E%3Cellipse cx='31' cy='20' rx='5.5' ry='7.5'/%3E%3Cellipse cx='43' cy='20' rx='5.5' ry='7.5'/%3E%3Cellipse cx='53' cy='27' rx='5.5' ry='7.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  [data-theme="dark"]{
+    --sand:#14130f;
+    --sand-2:#1c1a15;
+    --ink:#f2ece0;
+    --ink-soft:#b6ada0;
+    --line:rgba(242,236,224,.16);
+    --card:#1e1c17;
+    --clay:#e08a5f;
+    --moss:#93b093;
+    --gold:#e0b968;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 26px 60px -30px rgba(0,0,0,.95);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,.serif{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    font-weight:600;
+    letter-spacing:-.015em;
+  }
+  img,svg{display:block}
+  a{color:inherit}
+  ::selection{background:rgba(185,85,46,.25)}
+
+  .wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+  .skip{
+    position:absolute;left:-999px;top:0;z-index:100;
+    background:var(--ink);color:var(--sand);padding:.7rem 1.1rem;border-radius:0 0 10px 0;
+  }
+  .skip:focus{left:0}
+  :focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:4px}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--sand) 82%,transparent);
+    backdrop-filter:blur(14px) saturate(1.2);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;gap:1.5rem;height:68px}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:600;letter-spacing:.02em}
+  .brand svg{width:26px;height:26px;color:var(--clay)}
+  .brand span{font-family:"Iowan Old Style",Georgia,serif;font-size:1.12rem;letter-spacing:.01em}
+  .nav{display:flex;gap:.35rem;margin-left:auto}
+  .nav a{
+    text-decoration:none;font-size:.9rem;font-weight:500;color:var(--ink-soft);
+    padding:.45rem .75rem;border-radius:999px;transition:color .2s,background .2s;
+  }
+  .nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+  .theme-toggle{
+    margin-left:.25rem;width:40px;height:40px;flex:0 0 auto;
+    display:grid;place-items:center;cursor:pointer;
+    background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);
+    transition:background .2s,border-color .2s,transform .2s;
+  }
+  .theme-toggle:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);transform:rotate(-8deg)}
+  .theme-toggle svg{width:18px;height:18px}
+  .theme-toggle .sun{display:none}
+  [data-theme="dark"] .theme-toggle .sun{display:block}
+  [data-theme="dark"] .theme-toggle .moon{display:none}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#f4eee2;
+    background-image:var(--paw),
+      radial-gradient(110% 120% at 12% -10%,#33402f 0%,#1c2118 42%,#111009 100%);
+    background-size:72px 72px,auto;
+    padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -55% 45%;
+    width:60vw;height:60vw;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,164,65,.16),transparent 62%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:#d9c9a8;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+  .hero h1{
+    margin:.9rem 0 1.1rem;
+    font-size:clamp(2.5rem,5.4vw,4.35rem);
+    line-height:1.03;
+    letter-spacing:-.025em;
+    color:#fbf6ea;
+  }
+  .hero h1 em{font-style:italic;color:#e3b873}
+  .hero p.lead{
+    margin:0;max-width:46ch;color:#c3bba9;font-size:clamp(1rem,1.35vw,1.12rem);
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    padding:.8rem 1.35rem;border-radius:999px;
+    font-size:.92rem;font-weight:600;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .2s,background .2s,border-color .2s,box-shadow .2s;
+  }
+  .btn svg{width:16px;height:16px}
+  .btn-primary{background:#e3b873;color:#241d10;box-shadow:0 10px 26px -12px rgba(227,184,115,.8)}
+  .btn-primary:hover{background:#f0c886;transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:#eee6d6;border-color:rgba(244,238,226,.28)}
+  .btn-ghost:hover{border-color:rgba(244,238,226,.6);background:rgba(255,255,255,.05);transform:translateY(-2px)}
+
+  .hero-index{
+    border:1px solid rgba(244,238,226,.14);
+    background:rgba(255,255,255,.035);
+    border-radius:20px;padding:.65rem;
+    backdrop-filter:blur(6px);
+  }
+  .hero-index h2{
+    margin:.35rem .75rem .6rem;
+    font-family:inherit;font-size:.68rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:#9d968a;
+  }
+  .hero-index ul{list-style:none;margin:0;padding:0}
+  .hero-index a{
+    display:flex;align-items:center;gap:.85rem;
+    padding:.62rem .75rem;border-radius:12px;text-decoration:none;
+    transition:background .2s;
+  }
+  .hero-index a:hover{background:rgba(255,255,255,.06)}
+  .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:var(--c,#888);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#888) 22%,transparent)}
+  .hero-index .sp{display:flex;flex-direction:column;min-width:0}
+  .hero-index .sp b{font-weight:600;font-size:.94rem;color:#f4eee2}
+  .hero-index .sp i{font-family:"Iowan Old Style",Georgia,serif;font-size:.82rem;color:#9d968a}
+  .hero-index .num{margin-left:auto;font-family:"Iowan Old Style",Georgia,serif;font-size:.82rem;color:#7d776b}
+
+  /* ---------- Stats ---------- */
+  .stats{border-bottom:1px solid var(--line);background:var(--sand-2)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .stat{padding:1.7rem clamp(.5rem,2vw,1.5rem);border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat b{
+    display:block;font-family:"Iowan Old Style",Georgia,serif;
+    font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.1;letter-spacing:-.02em;
+  }
+  .stat span{display:block;margin-top:.2rem;font-size:.8rem;letter-spacing:.04em;color:var(--ink-soft)}
+
+  /* ---------- Sections ---------- */
+  section[id]{scroll-margin-top:86px}
+  .section{padding:clamp(3.5rem,7vw,6rem) 0}
+  .section-head{max-width:60ch;margin-bottom:2.6rem}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);
+  }
+  .kicker::before{content:"";width:22px;height:1px;background:currentColor}
+  .section-head h2{margin:.7rem 0 .7rem;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.1}
+  .section-head p{margin:0;color:var(--ink-soft);font-size:1.02rem}
+
+  /* ---------- Species cards ---------- */
+  .species-grid{
+    display:grid;gap:1.4rem;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  }
+  .card{
+    display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 1px 2px rgba(20,18,15,.06),0 34px 60px -30px rgba(20,18,15,.6)}
+  .card-media{
+    position:relative;height:158px;overflow:hidden;
+    background-image:var(--paw),linear-gradient(135deg,var(--c1),var(--c2));
+    background-size:64px 64px,auto;
+  }
+  .card-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.38));
+  }
+  .card-num{
+    position:absolute;top:.7rem;left:1.1rem;z-index:2;
+    font-family:"Iowan Old Style",Georgia,serif;font-size:2.9rem;line-height:1;
+    color:rgba(255,255,255,.32);font-style:italic;
+  }
+  .card-sci{
+    position:absolute;left:1.2rem;right:1.2rem;bottom:.85rem;z-index:2;
+    font-family:"Iowan Old Style",Georgia,serif;font-style:italic;font-size:.92rem;
+    color:rgba(255,255,255,.9);letter-spacing:.02em;
+  }
+  .card-body{padding:1.25rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.65rem;flex:1}
+  .card-body h3{margin:0;font-size:1.35rem;line-height:1.2}
+  .card-loc{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--ink-soft)}
+  .card-loc svg{width:14px;height:14px;flex:0 0 auto;opacity:.8}
+  .card-desc{margin:0;font-size:.9rem;color:var(--ink-soft);flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
+  .chip{
+    display:inline-flex;align-items:center;gap:.35rem;
+    padding:.24rem .6rem;border-radius:999px;
+    font-size:.72rem;font-weight:600;letter-spacing:.01em;
+    background:color-mix(in srgb,var(--ink) 6%,transparent);
+    color:var(--ink-soft);
+  }
+  .chip.status-lc{background:rgba(76,106,79,.16);color:var(--moss)}
+  .chip.status-vu{background:rgba(201,154,63,.2);color:var(--gold)}
+  .chip.status-en{background:rgba(185,85,46,.16);color:var(--clay)}
+  .card-link{
+    display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;
+    margin-top:.5rem;padding:.35rem 0;
+    background:none;border:0;cursor:pointer;
+    font:inherit;font-size:.85rem;font-weight:700;color:var(--clay);
+    border-bottom:1px solid transparent;transition:gap .2s,border-color .2s;
+  }
+  .card-link:hover{gap:.7rem;border-color:currentColor}
+  .card-link svg{width:15px;height:15px}
+
+  /* ---------- Table ---------- */
+  .compare{background:var(--sand-2);border-block:1px solid var(--line)}
+  .table-wrap{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:auto;
+    background:var(--card);box-shadow:var(--shadow);
+  }
+  table{width:100%;border-collapse:collapse;min-width:880px;font-size:.88rem}
+  caption{text-align:left;padding:1rem 1.2rem .2rem;color:var(--ink-soft);font-size:.8rem}
+  th,td{padding:.85rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{
+    position:sticky;top:0;z-index:1;
+    background:color-mix(in srgb,var(--sand-2) 88%,var(--card));
+    font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr{transition:background .2s}
+  tbody tr:hover{background:color-mix(in srgb,var(--clay) 5%,transparent)}
+  td .sp-name{font-weight:600}
+  td .sp-sci{display:block;font-family:"Iowan Old Style",Georgia,serif;font-style:italic;font-size:.78rem;color:var(--ink-soft)}
+  .table-note{margin:1rem 0 0;font-size:.8rem;color:var(--ink-soft)}
+  .table-hint{display:none;margin:.7rem 0 0;font-size:.78rem;font-weight:600;color:var(--clay)}
+  .badge{
+    display:inline-block;padding:.15rem .5rem;border-radius:6px;
+    font-size:.7rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;
+  }
+  .badge.lc{background:rgba(76,106,79,.16);color:var(--moss)}
+  .badge.vu{background:rgba(201,154,63,.2);color:var(--gold)}
+  .badge.en{background:rgba(185,85,46,.16);color:var(--clay)}
+
+  /* ---------- Conservation strip ---------- */
+  .conservation{padding:clamp(2.5rem,5vw,4rem) 0}
+  .conservation-inner{
+    display:grid;grid-template-columns:auto 1fr;gap:clamp(1.2rem,3vw,2.5rem);align-items:center;
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--card);padding:clamp(1.4rem,3vw,2.2rem);box-shadow:var(--shadow);
+  }
+  .conservation-icon{
+    width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--clay) 12%,transparent);color:var(--clay);
+  }
+  .conservation-icon svg{width:28px;height:28px}
+  .conservation h3{margin:0 0 .3rem;font-size:1.2rem}
+  .conservation p{margin:0;color:var(--ink-soft);font-size:.92rem}
+  .legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.9rem;font-size:.78rem;color:var(--ink-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+  /* ---------- Footer ---------- */
+  .site-footer{background:#14130f;color:#a9a293;padding:3rem 0 2.4rem}
+  .footer-grid{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:flex-start}
+  .footer-brand{display:flex;align-items:center;gap:.6rem;color:#f2ece0;font-family:"Iowan Old Style",Georgia,serif;font-size:1.1rem}
+  .footer-brand svg{width:24px;height:24px;color:#e3b873}
+  .site-footer p{margin:.7rem 0 0;font-size:.84rem;max-width:42ch}
+  .footer-links{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:.84rem}
+  .footer-links a{text-decoration:none;color:#c9c1b2;transition:color .2s}
+  .footer-links a:hover{color:#e3b873}
+  .footer-bottom{margin-top:2.2rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.1);font-size:.76rem;color:#979184;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:1rem}
+  .modal[hidden]{display:none}
+  .modal-backdrop{
+    position:absolute;inset:0;background:rgba(10,9,6,.62);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    animation:fade .25s ease both;
+  }
+  .modal-panel{
+    position:relative;width:min(100%,760px);max-height:92vh;overflow:auto;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 40px 100px -30px rgba(0,0,0,.75);
+    animation:pop .3s cubic-bezier(.2,.8,.2,1) both;
+    overscroll-behavior:contain;
+  }
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .modal-banner{
+    position:relative;padding:2.1rem 1.6rem 1.5rem;color:#fff;
+    background-image:var(--paw),linear-gradient(135deg,var(--c1,#555),var(--c2,#333));
+    background-size:64px 64px,auto;
+  }
+  .modal-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.4))}
+  .modal-banner h2{position:relative;z-index:1;margin:0;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.1;color:#fff}
+  .modal-banner .sci{position:relative;z-index:1;margin:.35rem 0 0;font-family:"Iowan Old Style",Georgia,serif;font-style:italic;color:rgba(255,255,255,.85);font-size:.95rem}
+  .modal-banner .tag{position:relative;z-index:1;display:inline-block;margin-top:.9rem;padding:.2rem .6rem;border-radius:999px;background:rgba(0,0,0,.28);font-size:.72rem;font-weight:600;letter-spacing:.04em}
+  .modal-close{
+    position:absolute;top:.9rem;right:.9rem;z-index:3;
+    width:38px;height:38px;display:grid;place-items:center;cursor:pointer;
+    border-radius:50%;border:1px solid rgba(255,255,255,.35);
+    background:rgba(0,0,0,.22);color:#fff;
+    transition:background .2s,transform .2s;
+  }
+  .modal-close:hover{background:rgba(0,0,0,.45);transform:rotate(90deg)}
+  .modal-close svg{width:16px;height:16px}
+  .modal-body{padding:1.5rem 1.6rem 1.8rem}
+  .modal-desc{margin:0 0 1.4rem;color:var(--ink-soft);font-size:.95rem}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+  .facts div{background:var(--card);padding:.8rem .95rem}
+  .facts dt{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
+  .facts dd{margin:.2rem 0 0;font-size:.9rem;font-weight:600}
+  .modal-sub{margin:1.6rem 0 .7rem;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--clay)}
+  .curiosities{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+  .curiosities li{position:relative;padding-left:1.5rem;font-size:.9rem;color:var(--ink-soft)}
+  .curiosities li::before{
+    content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;
+    background:var(--clay);box-shadow:0 0 0 3px color-mix(in srgb,var(--clay) 18%,transparent);
+  }
+  body.modal-open{overflow:hidden}
+
+  /* ---------- Reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-index{max-width:520px}
+  }
+  @media (max-width:760px){
+    .nav{display:none}
+    .theme-toggle{margin-left:auto}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat{padding:1.3rem 1rem}
+    .stat:nth-child(3){border-left:0;padding-left:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .conservation-inner{grid-template-columns:1fr}
+    .table-hint{display:block}
+    .modal{padding:.6rem}
+    .modal-panel{max-height:94vh;border-radius:16px}
+  }
+  @media (max-width:520px){
+    .hero{padding-top:2.8rem}
+    .hero-actions .btn{flex:1;justify-content:center}
+    .header-inner{height:60px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .js .reveal{opacity:1;transform:none}
+  }
+  @media print{
+    .site-header,.hero-actions,.theme-toggle,.modal{display:none!important}
+    .card,.table-wrap{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#especies">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="Felinos salvajes, inicio">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <ellipse cx="12" cy="15.6" rx="4.6" ry="3.9"/>
+        <ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.9"/>
+        <ellipse cx="9.9" cy="7.1" rx="2.1" ry="2.9"/>
+        <ellipse cx="14.1" cy="7.1" rx="2.1" ry="2.9"/>
+        <ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.9"/>
+      </svg>
+      <span>Felinos salvajes</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#especies">Especies</a>
+      <a href="#comparativa">Comparativa</a>
+      <a href="#conservacion">Conservación</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre tema claro y oscuro">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Guía de campo · Familia Felidae</span>
+        <h1>Cinco felinos salvajes, cinco formas de <em>sobrevivir</em>.</h1>
+        <p class="lead">
+          Del discreto gato montés europeo al leopardo de las nieves: pesos, medidas,
+          hábitats, dietas y estado de conservación de cinco especies que dominan
+          bosques, sabanas y montañas.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#especies">
+            Explorar especies
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#comparativa">Ver comparativa</a>
+        </div>
+      </div>
+
+      <aside class="hero-index" aria-label="Índice de especies">
+        <h2>En esta página</h2>
+        <ul>
+          <li><a href="#especies" style="--c:#8fa07a"><span class="dot"></span><span class="sp"><b>Gato montés europeo</b><i>Felis silvestris</i></span><span class="num">01</span></a></li>
+          <li><a href="#especies" style="--c:#d08a4a"><span class="dot"></span><span class="sp"><b>Lince ibérico</b><i>Lynx pardinus</i></span><span class="num">02</span></a></li>
+          <li><a href="#especies" style="--c:#e0952f"><span class="dot"></span><span class="sp"><b>Tigre</b><i>Panthera tigris</i></span><span class="num">03</span></a></li>
+          <li><a href="#especies" style="--c:#d4ae5c"><span class="dot"></span><span class="sp"><b>Guepardo</b><i>Acinonyx jubatus</i></span><span class="num">04</span></a></li>
+          <li><a href="#especies" style="--c:#93a9bd"><span class="dot"></span><span class="sp"><b>Leopardo de las nieves</b><i>Panthera uncia</i></span><span class="num">05</span></a></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>5</b><span>especies de félidos</span></div>
+      <div class="stat"><b>3</b><span>continentes</span></div>
+      <div class="stat"><b>120</b><span>km/h · guepardo</span></div>
+      <div class="stat"><b>260</b><span>kg · tigre</span></div>
+    </div>
+  </div>
+
+  <!-- SPECIES -->
+  <section id="especies" class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Las fichas</span>
+        <h2>Cinco especies, cinco especialistas</h2>
+        <p>Cada felino ha evolucionado hacia un cuerpo distinto: pequeño y sigiloso, especializado en conejos, enorme y de emboscada, hecho para correr o adaptado a la alta montaña.</p>
+      </div>
+
+      <div class="species-grid">
+
+        <article class="card reveal" style="--c1:#6f7f5c;--c2:#39452f">
+          <div class="card-media">
+            <span class="card-num">01</span>
+            <span class="card-sci">Felis silvestris silvestris</span>
+          </div>
+          <div class="card-body">
+            <h3>Gato montés europeo</h3>
+            <span class="card-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              Europa, Anatolia y Cáucaso
+            </span>
+            <p class="card-desc">Pequeño, robusto y extremadamente esquivo. Es el ancestro salvaje del gato doméstico, pero conserva un instinto y una musculatura muy distintos.</p>
+            <div class="chips">
+              <span class="chip">3 – 6 kg</span>
+              <span class="chip status-lc">LC · Preocupación menor</span>
+            </div>
+            <button class="card-link" type="button" data-species="montes">
+              Ver ficha completa
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--c1:#c07a3e;--c2:#7d3f1d">
+          <div class="card-media">
+            <span class="card-num">02</span>
+            <span class="card-sci">Lynx pardinus</span>
+          </div>
+          <div class="card-body">
+            <h3>Lince ibérico</h3>
+            <span class="card-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              España y Portugal
+            </span>
+            <p class="card-desc">Depende casi por completo del conejo europeo. Su recuperación, desde apenas un centenar de ejemplares, es un hito de la conservación europea.</p>
+            <div class="chips">
+              <span class="chip">9 – 16 kg</span>
+              <span class="chip status-vu">VU · Vulnerable</span>
+            </div>
+            <button class="card-link" type="button" data-species="lince">
+              Ver ficha completa
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--c1:#d98b2b;--c2:#8f3d10">
+          <div class="card-media">
+            <span class="card-num">03</span>
+            <span class="card-sci">Panthera tigris</span>
+          </div>
+          <div class="card-body">
+            <h3>Tigre</h3>
+            <span class="card-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              Asia: India, Sumatra, Siberia
+            </span>
+            <p class="card-desc">El mayor felino del planeta. Depredador solitario de emboscada que necesita grandes extensiones de bosque y una enorme cantidad de presas.</p>
+            <div class="chips">
+              <span class="chip">90 – 260 kg</span>
+              <span class="chip status-en">EN · En peligro</span>
+            </div>
+            <button class="card-link" type="button" data-species="tigre">
+              Ver ficha completa
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--c1:#c9a24a;--c2:#86641f">
+          <div class="card-media">
+            <span class="card-num">04</span>
+            <span class="card-sci">Acinonyx jubatus</span>
+          </div>
+          <div class="card-body">
+            <h3>Guepardo</h3>
+            <span class="card-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              África subsahariana e Irán
+            </span>
+            <p class="card-desc">El animal terrestre más rápido: 100–120 km/h en pocos segundos. Cuerpo ligero, cola timón y garras semirretráctiles que agarran el suelo.</p>
+            <div class="chips">
+              <span class="chip">35 – 65 kg</span>
+              <span class="chip status-vu">VU · Vulnerable</span>
+            </div>
+            <button class="card-link" type="button" data-species="guepardo">
+              Ver ficha completa
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="card reveal" style="--c1:#7d93a8;--c2:#3f5063">
+          <div class="card-media">
+            <span class="card-num">05</span>
+            <span class="card-sci">Panthera uncia</span>
+          </div>
+          <div class="card-body">
+            <h3>Leopardo de las nieves</h3>
+            <span class="card-loc">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+              Himalaya, Tíbet y Asia Central
+            </span>
+            <p class="card-desc">Vive por encima de los 3.000 m. Pelaje moteado, cola larguísima y patas anchas lo convierten en un escalador silencioso casi imposible de ver.</p>
+            <div class="chips">
+              <span class="chip">22 – 55 kg</span>
+              <span class="chip status-vu">VU · Vulnerable</span>
+            </div>
+            <button class="card-link" type="button" data-species="leopardo">
+              Ver ficha completa
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARATIVA -->
+  <section id="comparativa" class="section compare">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Comparativa</span>
+        <h2>Las cinco, frente a frente</h2>
+        <p>Medidas orientativas de adultos. Los machos suelen ser mayores que las hembras y el tamaño varía mucho según la subespecie y la región.</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <caption>Resumen de características · datos aproximados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Especie</th>
+              <th scope="col">Peso</th>
+              <th scope="col">Longitud</th>
+              <th scope="col">Hábitat</th>
+              <th scope="col">Dieta</th>
+              <th scope="col">Estado UICN</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sp-name">Gato montés europeo</span><span class="sp-sci">Felis silvestris</span></td>
+              <td>3 – 6 kg</td>
+              <td>45 – 80 cm<br><small>+ 25–35 cm de cola</small></td>
+              <td>Bosques templados y matorrales</td>
+              <td>Roedores, conejos y aves</td>
+              <td><span class="badge lc">LC</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-name">Lince ibérico</span><span class="sp-sci">Lynx pardinus</span></td>
+              <td>9 – 16 kg</td>
+              <td>65 – 100 cm<br><small>+ 12–16 cm de cola</small></td>
+              <td>Matorral mediterráneo y dehesas</td>
+              <td>Conejo europeo (hasta 90 %)</td>
+              <td><span class="badge vu">VU</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-name">Tigre</span><span class="sp-sci">Panthera tigris</span></td>
+              <td>90 – 260 kg</td>
+              <td>1,4 – 2,8 m<br><small>+ hasta 1,1 m de cola</small></td>
+              <td>Bosques tropicales, taiga y manglares</td>
+              <td>Ciervos, jabalíes y búfalos</td>
+              <td><span class="badge en">EN</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-name">Guepardo</span><span class="sp-sci">Acinonyx jubatus</span></td>
+              <td>35 – 65 kg</td>
+              <td>1,1 – 1,5 m<br><small>+ 60–80 cm de cola</small></td>
+              <td>Sabanas y matorrales secos</td>
+              <td>Gacelas e impalas</td>
+              <td><span class="badge vu">VU</span></td>
+            </tr>
+            <tr>
+              <td><span class="sp-name">Leopardo de las nieves</span><span class="sp-sci">Panthera uncia</span></td>
+              <td>22 – 55 kg</td>
+              <td>75 – 130 cm<br><small>+ 80–105 cm de cola</small></td>
+              <td>Montañas rocosas y estepas de altura</td>
+              <td>Cabras montesas, ovejas y marmotas</td>
+              <td><span class="badge vu">VU</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint" aria-hidden="true">Desliza para ver todas las columnas →</p>
+      <p class="table-note">LC: preocupación menor · VU: vulnerable · EN: en peligro. Categorías según la Lista Roja de la UICN.</p>
+    </div>
+  </section>
+
+  <!-- CONSERVACIÓN -->
+  <section id="conservacion" class="conservation">
+    <div class="wrap">
+      <div class="conservation-inner reveal">
+        <div class="conservation-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s7-3.5 7-10V5.5L12 3 5 5.5V11c0 6.5 7 10 7 10Z"/>
+            <path d="m8.8 11.6 2.2 2.2 4.2-4.4"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Cuatro de las cinco están amenazadas</h3>
+          <p>Solo el gato montés europeo se considera de preocupación menor. El tigre sigue en peligro y el lince ibérico, el guepardo y el leopardo de las nieves son vulnerables: la pérdida de hábitat, la disminución de presas y los conflictos con humanos son sus principales amenazas.</p>
+          <div class="legend" aria-label="Leyenda de estados">
+            <span><i style="background:#4c6a4f"></i> LC · Preocupación menor</span>
+            <span><i style="background:#a87c22"></i> VU · Vulnerable</span>
+            <span><i style="background:#b9552e"></i> EN · En peligro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <ellipse cx="12" cy="15.6" rx="4.6" ry="3.9"/>
+            <ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.9"/>
+            <ellipse cx="9.9" cy="7.1" rx="2.1" ry="2.9"/>
+            <ellipse cx="14.1" cy="7.1" rx="2.1" ry="2.9"/>
+            <ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.9"/>
+          </svg>
+          Felinos salvajes
+        </div>
+        <p>Una guía breve de cinco especies de la familia Felidae. Cifras aproximadas, pensadas para divulgación y no para uso científico.</p>
+      </div>
+      <nav class="footer-links" aria-label="Enlaces del pie">
+        <a href="#inicio">Inicio</a>
+        <a href="#especies">Especies</a>
+        <a href="#comparativa">Comparativa</a>
+        <a href="#conservacion">Conservación</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>Página única · HTML, CSS y JavaScript sin dependencias externas.</span>
+      <span>Datos orientativos basados en la Lista Roja de la UICN · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="document">
+    <button class="modal-close" type="button" id="modalClose" aria-label="Cerrar ficha">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-banner" id="modalBanner">
+      <h2 id="modalTitle">Especie</h2>
+      <p class="sci" id="modalSci"></p>
+      <span class="tag" id="modalTag"></span>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="modalDesc"></p>
+      <dl class="facts" id="modalFacts"></dl>
+      <p class="modal-sub">Curiosidades</p>
+      <ul class="curiosities" id="modalCuriosities"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Datos ---------- */
+  var SPECIES = {
+    montes: {
+      name: "Gato montés europeo",
+      sci: "Felis silvestris silvestris",
+      tag: "El felino discreto de los bosques",
+      c1: "#6f7f5c", c2: "#39452f",
+      desc: "Pequeño, robusto y extremadamente esquivo. Vive en bosques y matorrales de Europa y es el ancestro salvaje del gato doméstico, aunque conserva un instinto y una musculatura muy distintos. Caza al acecho, casi siempre de noche.",
+      facts: {
+        "Peso": "3 – 6 kg",
+        "Longitud": "45 – 80 cm + 25–35 cm de cola",
+        "Hábitat": "Bosques templados, matorrales y campiñas",
+        "Distribución": "Europa, Anatolia y Cáucaso",
+        "Dieta": "Roedores, conejos y aves",
+        "Longevidad": "6 – 12 años en libertad",
+        "Estado UICN": "Preocupación menor (LC)",
+        "Actividad": "Crepuscular y nocturna"
+      },
+      curiosities: [
+        "Su cola es gruesa y anillada, con la punta negra y roma: una seña de identidad frente a los gatos asilvestrados.",
+        "Es solitario y territorial; marca los límites con orina y arañazos en la corteza de los árboles.",
+        "En Escocia se le conoce como «Highland tiger» por su pelaje más denso y su mayor tamaño."
+      ]
+    },
+    lince: {
+      name: "Lince ibérico",
+      sci: "Lynx pardinus",
+      tag: "El especialista en conejos",
+      c1: "#c07a3e", c2: "#7d3f1d",
+      desc: "Especialista absoluto: depende del conejo europeo para sobrevivir. Su recuperación, desde apenas un centenar de ejemplares, es uno de los mayores éxitos de conservación del continente y hoy cuenta con más de 2.000 individuos.",
+      facts: {
+        "Peso": "9 – 16 kg",
+        "Longitud": "65 – 100 cm + 12–16 cm de cola",
+        "Hábitat": "Matorral mediterráneo y dehesas",
+        "Distribución": "España y Portugal",
+        "Dieta": "Conejo europeo (hasta el 90 %)",
+        "Longevidad": "12 – 15 años",
+        "Estado UICN": "Vulnerable (VU)",
+        "Población": "Más de 2.000 ejemplares"
+      },
+      curiosities: [
+        "Tiene penachos negros en las orejas y «patillas» que ayudan a dirigir el sonido hacia el oído.",
+        "Sus patas traseras son más largas que las delanteras: perfectas para saltos cortos y potentes.",
+        "En 2024 la UICN lo rebajó de «en peligro» a «vulnerable» tras décadas de reintroducciones."
+      ]
+    },
+    tigre: {
+      name: "Tigre",
+      sci: "Panthera tigris",
+      tag: "El mayor felino del planeta",
+      c1: "#d98b2b", c2: "#8f3d10",
+      desc: "Un depredador solitario de emboscada que necesita grandes extensiones de bosque. Cada individuo tiene un patrón de rayas irrepetible, y la piel también está rayada bajo el pelaje. Es el único gran felino que disfruta del agua.",
+      facts: {
+        "Peso": "90 – 260 kg",
+        "Longitud": "1,4 – 2,8 m + hasta 1,1 m de cola",
+        "Hábitat": "Bosques tropicales, taiga y manglares",
+        "Distribución": "Asia: India, Sumatra, Siberia…",
+        "Dieta": "Ciervos, jabalíes y búfalos",
+        "Longevidad": "15 – 20 años",
+        "Estado UICN": "En peligro (EN)",
+        "Población": "Unos 5.500 en libertad"
+      },
+      curiosities: [
+        "Sus rayas funcionan como una huella dactilar: no hay dos tigres iguales.",
+        "Es un gran nadador y se baña con frecuencia, algo poco habitual entre los felinos.",
+        "Puede consumir hasta 40 kg de carne de una sola vez y ayunar varios días después."
+      ]
+    },
+    guepardo: {
+      name: "Guepardo",
+      sci: "Acinonyx jubatus",
+      tag: "El sprinter de la sabana",
+      c1: "#c9a24a", c2: "#86641f",
+      desc: "El animal terrestre más rápido: alcanza 100–120 km/h en pocos segundos. Su cuerpo es un prodigio de ligereza, con cola timón y garras semirretráctiles que agarran el suelo como clavos. Caza de día para evitar a otros depredadores.",
+      facts: {
+        "Peso": "35 – 65 kg",
+        "Longitud": "1,1 – 1,5 m + 60–80 cm de cola",
+        "Hábitat": "Sabanas, praderas y matorrales secos",
+        "Distribución": "África subsahariana e Irán",
+        "Dieta": "Gacelas e impalas",
+        "Longevidad": "10 – 12 años",
+        "Estado UICN": "Vulnerable (VU)",
+        "Velocidad": "100 – 120 km/h"
+      },
+      curiosities: [
+        "Acelera de 0 a 100 km/h en unos tres segundos, pero solo mantiene el sprint 20–30 segundos.",
+        "No ruge: ronronea, gorjea y emite sonidos agudos parecidos a los de un pájaro.",
+        "Las «lágrimas» negras de su cara reducen el reflejo del sol, como las marcas de un jugador."
+      ]
+    },
+    leopardo: {
+      name: "Leopardo de las nieves",
+      sci: "Panthera uncia",
+      tag: "El fantasma de las montañas",
+      c1: "#7d93a8", c2: "#3f5063",
+      desc: "Habita por encima de los 3.000 m en Asia Central. Su pelaje moteado, su cola larguísima y sus patas anchas lo convierten en un escalador silencioso casi imposible de ver. Es una especie clave de los ecosistemas de alta montaña.",
+      facts: {
+        "Peso": "22 – 55 kg",
+        "Longitud": "75 – 130 cm + 80–105 cm de cola",
+        "Hábitat": "Montañas rocosas y estepas de altura",
+        "Distribución": "Himalaya, Tíbet y Asia Central",
+        "Dieta": "Cabras montesas, ovejas y marmotas",
+        "Longevidad": "15 – 18 años",
+        "Estado UICN": "Vulnerable (VU)",
+        "Salto": "Hasta 9 m de longitud"
+      },
+      curiosities: [
+        "Su cola mide casi lo mismo que su cuerpo: le sirve de timón al saltar y de manta para dormir.",
+        "Puede saltar hasta 9 metros entre rocas y bajar precipicios con enorme precisión.",
+        "No puede rugir; se comunica con maullidos y «chuffs», resoplidos amistosos."
+      ]
+    }
+  };
+
+  var root = document.documentElement;
+  var body = document.body;
+  var modal = document.getElementById("modal");
+  var panel = modal.querySelector(".modal-panel");
+  var closeBtn = document.getElementById("modalClose");
+  var banner = document.getElementById("modalBanner");
+  var titleEl = document.getElementById("modalTitle");
+  var sciEl = document.getElementById("modalSci");
+  var tagEl = document.getElementById("modalTag");
+  var descEl = document.getElementById("modalDesc");
+  var factsEl = document.getElementById("modalFacts");
+  var curEl = document.getElementById("modalCuriosities");
+  var lastFocused = null;
+
+  /* ---------- Tema ---------- */
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("felinos-theme", theme); } catch (e) {}
+  }
+
+  var stored = null;
+  try { stored = localStorage.getItem("felinos-theme"); } catch (e) {}
+  var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(stored || (prefersDark ? "dark" : "light"));
+
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  /* ---------- Modal ---------- */
+  function openModal(id) {
+    var data = SPECIES[id];
+    if (!data) return;
+
+    lastFocused = document.activeElement;
+
+    banner.style.setProperty("--c1", data.c1);
+    banner.style.setProperty("--c2", data.c2);
+    titleEl.textContent = data.name;
+    sciEl.textContent = data.sci;
+    tagEl.textContent = data.tag;
+    descEl.textContent = data.desc;
+
+    factsEl.innerHTML = "";
+    Object.keys(data.facts).forEach(function (key) {
+      var row = document.createElement("div");
+      var dt = document.createElement("dt");
+      var dd = document.createElement("dd");
+      dt.textContent = key;
+      dd.textContent = data.facts[key];
+      row.appendChild(dt);
+      row.appendChild(dd);
+      factsEl.appendChild(row);
+    });
+
+    curEl.innerHTML = "";
+    data.curiosities.forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      curEl.appendChild(li);
+    });
+
+    modal.hidden = false;
+    body.classList.add("modal-open");
+    panel.scrollTop = 0;
+    closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    body.classList.remove("modal-open");
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+
+  document.querySelectorAll("[data-species]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openModal(btn.getAttribute("data-species")); });
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", function (e) {
+    if (e.target.hasAttribute("data-close")) closeModal();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (modal.hidden) return;
+
+    if (e.key === "Escape") {
+      closeModal();
+      return;
+    }
+
+    if (e.key === "Tab") {
+      var focusables = panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* ---------- Aparición al hacer scroll ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    revealEls.forEach(function (el, i) {
+      el.style.transitionDelay = Math.min(i % 3, 2) * 70 + "ms";
+      observer.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
