@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronología de la evolución humana</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --ink: #2f2a25;
+      --muted: #6b625a;
+      --accent: #8a5a3c;
+      --line: #d8cfc4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      background: linear-gradient(180deg, #efe8df 0%, var(--bg) 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 20px 24px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+    }
+
+    .timeline {
+      position: relative;
+      margin: 0;
+      padding: 10px 0 10px 28px;
+      list-style: none;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .event {
+      position: relative;
+      margin: 0 0 22px;
+      padding: 22px 24px;
+      background: var(--card);
+      border: 1px solid #e7dfd5;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(47, 42, 37, 0.05);
+    }
+
+    .event:last-child {
+      margin-bottom: 0;
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 28px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .date {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #6a4028;
+      background: #f3e8df;
+      border-radius: 999px;
+    }
+
+    .event h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+
+    .event p {
+      margin: 0;
+      color: #443d37;
+    }
+
+    .note {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: #fbf7f2;
+      border-left: 4px solid var(--accent);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      padding: 0 20px 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 40px;
+      }
+
+      .timeline {
+        padding-left: 22px;
+      }
+
+      .event {
+        padding: 18px 16px;
+      }
+
+      .event::before {
+        left: -21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Historia natural</p>
+    <h1>Cronología de la evolución humana</h1>
+    <p class="intro">
+      La evolución humana es un proceso largo y ramificado. No fue una línea recta,
+      sino una historia de especies que convivieron, se adaptaron y, en algunos casos,
+      se extinguieron.
+    </p>
+  </header>
+
+  <main>
+    <ol class="timeline">
+      <li class="event">
+        <span class="date">Hace 7 - 6 millones de años</span>
+        <h2>Sahelanthropus tchadensis</h2>
+        <p>
+          Uno de los primeros homínidos conocidos. Vivió en África central y muestra rasgos
+          que sugieren una postura más erguida, un paso importante en la separación entre
+          los ancestros humanos y otros grandes simios.
+        </p>
+      </li>
+
+      <li class="event">
+        <span class="date">Hace 4,4 millones de años</span>
+        <h2>Ardipithecus ramidus</h2>
+        <p>
+          Habitó en África oriental. Podía desplazarse en los árboles y también caminar
+          de forma bípeda, lo que indica una adaptación temprana a distintos entornos.
+        </p>
+      </li>
+
+      <li class="event">
+        <span class="date">Hace 4 - 2 millones de años</span>
+        <h2>Australopithecus</h2>
+        <p>
+          Grupo de homínidos bípedos, famoso por fósiles como "Lucy". Aunque su cerebro
+          era pequeño en comparación con el nuestro, el bipedismo ya estaba bien establecido.
+        </p>
+      </li>
+
+      <li class="event">
+        <span class="date">Hace 2,4 - 1,4 millones de años</span>
+        <h2>Homo habilis</h2>
+        <p>
+          Considerado una de las primeras especies del género <em>Homo</em>. Se asocia con
+          herramientas de piedra sencillas, lo que refleja un avance en la capacidad técnica.
+        </p>
+      </li>
+
+      <li class="event">
+        <span class="date">Hace 1,9 millones - 110.000 años</span>
+        <h2>Homo erectus</h2>
+        <p>
+          Fue una especie muy exitosa y de amplia distribución. Dominó el uso del fuego,
+          fabricó herramientas más complejas y salió de África hacia Asia y Europa.
+        </p>
+      </li>
+
+      <li class="event">
+        <span class="date">Hace 400.000 - 40.000 años</span>
+        <h2>Homo neanderthalensis</h2>
+        <p>
+          Los neandertales vivieron en Europa y Asia occidental. Se adaptaron al frío,
+          cuidaban de sus enfermos y tenían una cultura material elaborada. Convivieron
+          con los primeros humanos modernos.
+        </p>
+      </li>
+
+      <li class="event">
+        <span class="date">Hace 300.000 años - actualidad</span>
+        <h2>Homo sapiens</h2>
+        <p>
+          Nuestra especie surgió en África. Se caracteriza por un pensamiento simbólico
+          complejo, el lenguaje articulado, el arte y la capacidad de transformar el entorno
+          a gran escala.
+        </p>
+      </li>
+    </ol>
+
+    <p class="note">
+      <strong>Nota:</strong> Las fechas son aproximadas. Los hallazgos fósiles y genéticos
+      continúan ampliando y ajustando lo que sabemos sobre nuestra historia evolutiva.
+    </p>
+  </main>
+
+  <footer>
+    Página informativa sencilla sobre la evolución humana.
+  </footer>
+</body>
+</html>
